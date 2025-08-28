@@ -1,0 +1,77 @@
+<template>
+  <!-- Donation payment component showing either PayPal or M-PESA option -->
+  <div class="donate-b">
+    <!-- Display logo based on selected payment option -->
+    <div class="m-pesa-pay-pal">
+      <img
+        v-if="payment_option"
+        src="../assets/PayPal_Logo_2014.svg"
+        alt="Pay-Pal image"
+      />
+      <img v-else src="../assets/M-PESA_LOGO.svg" alt="Mpesa-logo" />
+    </div>
+
+    <!-- Input for email or phone number -->
+    <div class="input_div input-h">
+      <input
+        class="custom-input"
+        type="text"
+        id="custom-amount-input"
+        placeholder="  "
+        required
+        autocomplete="off"
+      />
+      <label for="custom-amount-input" class="custom-input-label">{{
+        label_name
+      }}</label>
+    </div>
+
+    <!-- Pay button -->
+    <button class="currency-button d-button">Pay Here</button>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      // Toggle between PayPal and M-PESA
+      payment_option: false,
+    };
+  },
+  computed: {
+    // Label changes based on payment option
+    label_name() {
+      return this.payment_option ? "Email Address" : "Phone Number";
+    },
+  },
+};
+</script>
+
+<style scoped>
+.m-pesa-pay-pal > img {
+  height: 200px;
+}
+.donate-b {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+.input-h {
+  height: 50px;
+  width: 300px;
+}
+.input-h > input {
+  width: 300px;
+}
+.d-button {
+  min-width: 300px;
+}
+.input-h,
+.d-button {
+  z-index: 2;
+}
+</style>
